@@ -39,18 +39,13 @@ const CATS = {
 };
 
 // IMAGE PATH
-const imagePath = filename =>
-  encodeURI(`${import.meta.env.BASE_URL}images/${filename}`);
 
-// IMAGE MAPPING
+const imagePath = (filename) =>
+  `${import.meta.env.BASE_URL}images/${encodeURIComponent(filename)}`;
+
 function Art({ p }) {
   const category = p.category || '';
-  const sub = (
-    p.sub ||
-    p.subcategory ||
-    p.name ||
-    ''
-  ).toLowerCase();
+  const sub = (p.sub || p.subcategory || p.name || '').toLowerCase();
 
   let filename = '';
 
@@ -60,13 +55,13 @@ function Art({ p }) {
     } else if (sub.includes('clutch')) {
       filename = 'clutches bag.jpg';
     } else if (sub.includes('tote') || sub.includes('work')) {
-      filename = 'tote bag.jpg';
-    } else if (sub.includes('wallet')) {
-      filename = 'The Winter Bag edit.jpg';
+      filename = 'Blush Pink Women’s Work Tote.png';
     } else {
       filename = 'The Winter Bag edit.jpg';
     }
-  } else if (category === 'Jewellery') {
+  } 
+  
+  else if (category === 'Jewellery') {
     if (sub.includes('earring')) {
       filename = 'Gold Diamond Teardrop Earrings.png';
     } else if (sub.includes('necklace')) {
@@ -78,7 +73,9 @@ function Art({ p }) {
     } else {
       filename = 'Elegant Gold Floral Jewelry Set.png';
     }
-  } else if (category === 'Accessories') {
+  } 
+  
+  else if (category === 'Accessories') {
     if (sub.includes('watch')) {
       filename = 'Rose Gold Floral Crystal Watch.png';
     } else if (sub.includes('sunglass')) {
@@ -100,15 +97,16 @@ function Art({ p }) {
     <img
       src={imagePath(filename)}
       className="art"
-      alt={p.name || p.sub || category || 'HerStyle fashion product'}
+      alt={p.name || p.sub || category}
       loading="lazy"
-      onError={e => {
+      onError={(e) => {
         e.currentTarget.onerror = null;
         e.currentTarget.src = imagePath('Blush Pink Fashion Still Life.png');
       }}
     />
   );
 }
+
 
 // MAIN APP
 export default function App() {
