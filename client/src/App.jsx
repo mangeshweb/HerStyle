@@ -379,7 +379,8 @@ function Home() {
 
           <div className="gifts">
             {[
-              ['Birthday gifts', '#B76E79', '/shop?max=2000'],
+              // ['Birthday gifts', '#B76E79', '/shop?max=2000'],
+              ['Birthday gifts', '#B76E79', 'img src="images/The Winter Bag edit.jpg'],
               ['Work-day totes', '#292322', '/shop?category=Handbags'],
               ['Everyday gold', '#C6A15B', '/shop?category=Jewellery'],
               ['Sun and style', '#8D8582', '/shop?sub=Sunglasses']
