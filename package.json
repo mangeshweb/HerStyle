@@ -1,0 +1,1 @@
+{"name":"herstyle","private":true,"scripts":{"install:all":"npm i --prefix server && npm i --prefix client","dev:api":"npm run dev --prefix server","dev:web":"npm run dev --prefix client"}}
