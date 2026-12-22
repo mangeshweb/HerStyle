@@ -32,10 +32,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'client', 'public');
 const DIST = path.join(ROOT, 'client', 'dist');
 
-// Serve public images and other public assets.
+// Serve public images and assets
 app.use(express.static(PUB));
 
-// Razorpay webhook needs RAW body before express.json().
+// Razorpay webhook must receive raw body before express.json()
 app.post(
   '/api/v1/webhooks/razorpay',
   express.raw({ type: 'application/json' }),
@@ -179,7 +179,7 @@ const withImg = p =>
     image: imgFor(p.category, p.sub, p.imgIdx || 0)
   };
 
-// In-memory store (resets on restart).
+// In-memory database.
 // Replace with persistent database before production commerce.
 const db = {
   users: [],
@@ -194,6 +194,7 @@ const CATS = {
   Accessories: ['Watches', 'Sunglasses', 'Belts', 'Scarves']
 };
 
+// Demo accounts
 const mk = (name, email, role, pw) => {
   const u = {
     id: uid(),
@@ -207,11 +208,11 @@ const mk = (name, email, role, pw) => {
   return u;
 };
 
-// Demo accounts
 mk('Admin', 'admin@herstyle.in', 'admin', 'admin123');
 const s = mk('Aarya Atelier', 'seller@herstyle.in', 'seller', 'seller123');
 mk('Meera', 'meera@herstyle.in', 'customer', 'meera123');
 
+// Seed products
 const colors = ['#B76E79', '#C6A15B', '#E8CFCB', '#8D8582'];
 let n = 0;
 
@@ -740,7 +741,7 @@ app.patch(V + '/admin/products/:id', auth(['admin']), (q, r) => {
   ok(r, p);
 });
 
-// Unknown API routes must return JSON, not the React page.
+// Unknown API routes
 app.use('/api', (req, res) => {
   res.status(404).json({
     success: false,
@@ -748,15 +749,20 @@ app.use('/api', (req, res) => {
   });
 });
 
-// Serve React production build.
+// Check production frontend build
+if (!fs.existsSync(path.join(DIST, 'index.html'))) {
+  console.warn('WARNING: client/dist/index.html not found. Run npm run build.');
+}
+
+// Serve React production build
 app.use(express.static(DIST));
 
-// React Router fallback.
+// React Router fallback
 app.get('*', (req, res) => {
   res.sendFile(path.join(DIST, 'index.html'));
 });
 
-// Hostinger provides PORT automatically.
+// Hostinger provides PORT automatically
 const PORT = process.env.PORT || 4000;
 
 app.listen(PORT, '0.0.0.0', () => {
