@@ -750,16 +750,20 @@ app.use('/api', (req, res) => {
 });
 
 // Check production frontend build
-if (!fs.existsSync(path.join(DIST, 'index.html'))) {
-  console.warn('WARNING: client/dist/index.html not found. Run npm run build.');
+const INDEX_FILE = path.join(DIST, 'index.html');
+
+if (!fs.existsSync(INDEX_FILE)) {
+  console.error('Frontend build not found:', INDEX_FILE);
+  console.error('Run npm run build before starting the server.');
+  process.exit(1);
 }
 
-// Serve React production build
+// Serve React/Vite production build
 app.use(express.static(DIST));
 
 // React Router fallback
 app.get('*', (req, res) => {
-  res.sendFile(path.join(DIST, 'index.html'));
+  res.sendFile(INDEX_FILE);
 });
 
 // Hostinger provides PORT automatically
