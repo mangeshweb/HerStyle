@@ -73,4 +73,11 @@ app.get(V+'/seller/products',auth(['seller']),(q,r)=>ok(r,db.products.filter(p=>
 app.post(V+'/seller/products',auth(['seller']),(q,r)=>{const {name,category,sub,mrp,price,stock,material,color}=q.body;if(!name||!CATS[category]||!(+price>0)||!(+mrp>=+price))return err(r,400,'Name, category, price and MRP (≥ price) required');const u=db.users.find(u=>u.id===q.user.id);const p={id:uid(),name,category,sub:sub||CATS[category][0],sellerId:u.id,seller:u.name,mrp:Math.round(mrp*100),price:Math.round(price*100),stock:+stock||0,rating:0,imgIdx:db.products.length,color:color||'#E8CFCB',material:material||'Mixed',status:'pending',createdAt:Date.now()};db.products.push(p);ok(r,p)});
 app.get(V+'/admin/products',auth(['admin']),(q,r)=>ok(r,db.products.filter(p=>!q.query.status||p.status===q.query.status).map(withImg)));
 app.patch(V+'/admin/products/:id',auth(['admin']),(q,r)=>{const p=db.products.find(p=>p.id===q.params.id);if(!p||!['approved','rejected'].includes(q.body.status))return err(r,400,'Invalid request');p.status=q.body.status;ok(r,p)});
-app.listen(4000,()=>console.log('HerStyle API on :4000'));
+
+
+const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../client/dist');
+app.use(express.static(DIST));
+app.get('*', (req, res) => res.sendFile(path.join(DIST, 'index.html')));
+
+const PORT = process.env.PORT || 4000;
+app.listen(PORT,()=>console.log('HerStyle API on port ' + PORT));
