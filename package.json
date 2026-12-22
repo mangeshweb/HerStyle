@@ -1,1 +1,16 @@
-{"name":"herstyle","private":true,"scripts":{"install:all":"npm i --prefix server && npm i --prefix client","dev:api":"npm run dev --prefix server","dev:web":"npm run dev --prefix client"}}
+
+{
+  "name": "herstyle",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev:api": "npm run dev --prefix server",
+    "dev:web": "npm run dev --prefix client",
+    "build": "npm run build --workspace=herstyle-web",
+    "start": "npm run start --workspace=herstyle-api"
+  }
+}
