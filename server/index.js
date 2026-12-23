@@ -25,12 +25,23 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-        "script-src": ["'self'", "https://checkout.razorpay.com"],
-        "frame-src": ["'self'", "https://checkout.razorpay.com"],
+
+        "script-src": [
+          "'self'",
+          "https://checkout.razorpay.com"
+        ],
+
+        "frame-src": [
+          "'self'",
+          "https://checkout.razorpay.com",
+          "https://api.razorpay.com"
+        ],
+
         "connect-src": [
           "'self'",
           "https://api.razorpay.com",
-          "https://checkout.razorpay.com"
+          "https://checkout.razorpay.com",
+          "https://lumberjack.razorpay.com"
         ]
       }
     }
